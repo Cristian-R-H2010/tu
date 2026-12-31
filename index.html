@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una pregunta para ti ♡</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #160e19;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.card {
+  width: 100%;
+  max-width: 390px;
+  padding: 28px 22px;
+  text-align: center;
+  background: #291b2b;
+  border: 1px solid #67415e;
+  border-radius: 22px;
+}
+
+.heart { font-size: 42px; }
+
+h1 { color: #f2b6d5; font-size: 25px; }
+
+p {
+  color: #e5d8e2;
+  line-height: 1.7;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 1px solid #a76c91;
+  border-radius: 12px;
+  background: #493047;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.send {
+  background: #247c55;
+  border-color: #48b886;
+}
+
+#respuesta { display: none; margin-top: 20px; }
+
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="heart">♡</div>
+
+  <h1>Quiero preguntarte algo...</h1>
+
+  <p>
+    No quiero hacer suposiciones ni interpretar
+    tus acciones. Prefiero preguntártelo directamente.
+  </p>
+
+  <p>
+    ¿Todavía tienes sentimientos hacia mí?
+    ¿Todavía existe algo entre nosotros
+    que te gustaría conservar?
+  </p>
+
+  <p>
+    No tienes que responder lo que creas
+    que quiero escuchar. Solo quiero saber
+    lo que realmente sientes.
+  </p>
+   <p><strong>SE DIRECTA</strong></p>
+  <p><b>Elige la respuesta que más se acerque a lo que sientes:</b></p>
+
+  <button onclick="elegir('Sí, todavía tengo sentimientos por ti ♡')">
+    Sí, todavía siento algo ♡
+  </button>
+
+  <button onclick="elegir('Tengo sentimientos encontrados y no sé qué quiero.')">
+    Tengo sentimientos encontrados
+  </button>
+
+  <button onclick="elegir('Creo que mis sentimientos han cambiado.')">
+    Creo que ya no siento lo mismo
+  </button>
+
+  <div id="respuesta">
+    <p id="mensaje"></p>
+    <p>
+      Ahora pulsa el botón de abajo para enviarme
+      tu respuesta por WhatsApp.
+    </p>
+
+    <button class="send" onclick="enviar()">
+      Enviar respuesta por WhatsApp
+    </button>
+  </div>
+</div>
+
+<script>
+let seleccion = "";
+
+function elegir(texto) {
+  seleccion = texto;
+  document.getElementById("mensaje").textContent =
+    "Tu respuesta: " + texto;
+
+  document.getElementById("respuesta").style.display = "block";
+}
+
+function enviar() {
+  const numero = "529618477038";
+  const texto = encodeURIComponent(
+    "Esta es mi respuesta a tu pregunta:\n\n" + seleccion
+  );
+
+  window.open(
+    "https://wa.me/" + numero + "?text=" + texto,
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
